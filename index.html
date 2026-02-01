@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Be My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#3b0a45,#140016,#0b000f);
+  font-family:'Poppins',sans-serif;
+  color:#ffd6e8;
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+.page{
+  position:absolute;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  padding:26px;
+  border-radius:22px;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(14px);
+  box-shadow:0 0 40px rgba(255,105,180,0.25);
+  opacity:0;
+  transform:scale(0.9);
+  pointer-events:none;
+  transition:0.6s ease;
+}
+
+.page.active{
+  opacity:1;
+  transform:scale(1);
+  pointer-events:auto;
+}
+
+h1{
+  font-family:'Pacifico',cursive;
+  color:#ffb6d9;
+  text-shadow:0 0 15px #ff69b4;
+}
+
+p{
+  font-size:15px;
+  line-height:1.7;
+}
+
+.btn{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:#ff69b4;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 20px rgba(255,105,180,0.6);
+}
+
+.buttons{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  position:relative;
+  height:60px;
+}
+
+.btn.no{
+  background:#444;
+  position:absolute;
+}
+
+.gifts{
+  display:flex;
+  justify-content:space-around;
+  margin-top:25px;
+}
+
+.gift{
+  font-size:52px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.gift:hover{transform:scale(1.2)}
+
+.gif{
+  width:130px;
+  margin:15px auto;
+  border-radius:18px;
+  display:block;
+}
+
+.photo{
+  width:100%;
+  border-radius:20px;
+  margin-bottom:15px;
+}
+
+.corner{
+  margin-top:15px;
+  font-family:'Pacifico',cursive;
+  color:#ff9acb;
+  font-size:18px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PROPOSAL PAGE -->
+<div class="page active" id="proposal">
+  <h1>❤️<br>Will You Be My<br>💖 Valentine 💖</h1>
+  <img class="gif" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
+  <div class="buttons">
+    <button class="btn" onclick="openPage('home')">YES ❤️</button>
+    <button class="btn no" id="noBtn">NO 💔</button>
+  </div>
+</div>
+
+<!-- HOME -->
+<div class="page" id="home">
+  <h1>Heyy Madam Jii 💖</h1>
+  <p>Open your gifts 🎁 one by one 🥹💕</p>
+  <div class="gifts">
+    <div class="gift" onclick="openPage('gift1')">🎁</div>
+    <div class="gift" onclick="openPage('gift2')">🎁</div>
+    <div class="gift" onclick="openPage('gift3')">🎁</div>
+  </div>
+</div>
+
+<!-- GIFT 1 -->
+<div class="page" id="gift1">
+  <h1>My Dear, Madam Jii ❤️</h1>
+  <img class="gif" src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif">
+  <p>
+I want to tell you that you are my life.💕 I just can't leave without you.  
+You are the most important person in my life.❤️  
+I just can't stop thinking about you.🥹  
+From the day starts till the day end I always think about You🫶.  
+When I see you my heart melts like a icecream.🫣  
+I know I am too shyy that I can't even look in your eyes but I want to tell u  
+that I want to spend my whole life with you.  
+I want to walk with you through every phase of our life🫶.  
+I want to hold your hand and wanted to say that  
+<b>I Love Youu!!!❤️ Forever💕</b>
+  </p>
+  <button class="btn" onclick="openPage('home')">Back 🎀</button>
+</div>
+
+<!-- GIFT 2 -->
+<div class="page" id="gift2">
+  <h1>My Princess ✨</h1>
+  <img class="gif" src="https://media.giphy.com/media/l4FGpP4lxGGgK5CBW/giphy.gif">
+  <p>
+I am Always there for you when you need mee.. 🎀  
+Don't Ever think that I will leave you — You're Mine..🫶  
+I want you to tell me everything,  
+"pta hai aaj kya huaa??"  
+I am always ready to listen ❤️  
+I wanted to hug you and tell you that I will never leave uu 💓  
+I will always there for you when you needed me.  
+<b>I'll never leave you promisee!!!🫶</b>
+  </p>
+  <button class="btn" onclick="openPage('home')">Back 🎀</button>
+</div>
+
+<!-- GIFT 3 -->
+<div class="page" id="gift3">
+  <h1>Love You Forever 💕✨</h1>
+  <img src="photo.jpeg" class="photo">
+  <img class="gif" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  <p>You are stuck with me forever 🥹💖</p>
+  <div class="corner">— Tanii💞Arth</div>
+</div>
+
+<script>
+function openPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// NO button escape 😈
+const noBtn=document.getElementById("noBtn");
+function moveNo(){
+  noBtn.style.transform=`translate(${Math.random()*200-100}px,${Math.random()*80-40}px)`;
+}
+noBtn.addEventListener("mouseover",moveNo);
+noBtn.addEventListener("touchstart",moveNo);
+</script>
+
+</body>
+</html>
